@@ -1,8 +1,8 @@
 import { IsEmail, IsIn, IsObject, IsOptional, IsString, MaxLength, ValidateIf } from 'class-validator';
 
 export class GhlTrackDto {
-  @IsIn(['health_started', 'health_completed', 'calculator_used', 'platform_registered', 'follow_up_requested', 'newsletter_subscribed', 'nader_engaged', 'benchmarking_used', 'login', 'demo_requested'])
-  event!: 'health_started' | 'health_completed' | 'calculator_used' | 'platform_registered' | 'follow_up_requested' | 'newsletter_subscribed' | 'nader_engaged' | 'benchmarking_used' | 'login' | 'demo_requested';
+  @IsIn(['market_brief_viewed', 'health_started', 'health_completed', 'calculator_used', 'platform_registered', 'follow_up_requested', 'newsletter_subscribed', 'nader_engaged', 'benchmarking_used', 'login', 'demo_requested'])
+  event!: 'market_brief_viewed' | 'health_started' | 'health_completed' | 'calculator_used' | 'platform_registered' | 'follow_up_requested' | 'newsletter_subscribed' | 'nader_engaged' | 'benchmarking_used' | 'login' | 'demo_requested';
 
   @IsOptional()
   @IsEmail()
