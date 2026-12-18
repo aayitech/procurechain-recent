@@ -60,6 +60,10 @@ export class GhlTrackController {
     const add = (id: string, value?: string) => { if (value?.trim()) fields.push({ id, field_value: value.trim() }); };
     let tags: string[];
     switch (dto.event) {
+      case 'market_brief_viewed':
+        if (!knownUserId) return { ok: false };
+        add(FIELD_IDS.tool, 'Market Brief');
+        return { ok: await this.tracking.upsert({ email: profile.email }, fields, ['market_brief_viewed']) };
       case 'health_started':
         add(FIELD_IDS.status, 'Started'); tags = ['health_started']; break;
       case 'health_completed':
