@@ -62,6 +62,9 @@ export function HealthCheckResult({ result, answers, email }: { result: HealthCh
           {shown.maturity.label}
         </span>
         <p className="mx-auto mt-3 max-w-md text-sm text-ink-muted">{shown.maturity.description}</p>
+        <Link href="/market-brief" className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-slate-950">
+          Read your free Market Brief <ArrowRight size={16} />
+        </Link>
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
