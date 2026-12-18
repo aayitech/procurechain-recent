@@ -22,8 +22,8 @@ export function buildEmails({origin,result,focus,summary,relevance,healthCheck})
       html:`<p>Hi {{contact.first_name}},</p>
 <p>Your Procurement Health Check result is <strong>${escapeHtml(result)}</strong>. The first area to review is <strong>${escapeHtml(focus)}</strong>.</p>
 <p>Think of your last purchase. Where did your team have to wait, chase an update or redo a step? Start there when you review this result.</p>
-<p>${link('/register','Create my free Intelligent Hub account')}</p>
-<p>Already registered? ${link('/login','Sign in')} and open the Market Brief to see what could affect your next purchase.</p>
+<p>${link('/market-brief','Read my free Market Brief')}</p>
+<p>If prompted, ${link('/login','sign in')} with the email you used for your Health Check.</p>
 <p>If you would like to discuss your result, you can also ${link('/book-demo','request a conversation')}.</p>`
     },
     brief: {
