@@ -1,5 +1,6 @@
 'use client';
 
+import { trackGhlEvent } from '@/lib/ghl-tracking';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Eye, FileText, Newspaper, TrendingDown, TrendingUp } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -20,6 +21,11 @@ export function VisualMarketBrief() {
   const { data, isLoading } = useMarketDashboard();
   const { data: news } = useNews();
   const user = useAuthStore((state) => state.user);
+  useEffect(() => {
+    if (user?.id && data && !isLoading) {
+      trackGhlEvent({ event: 'market_brief_viewed', viewerId: user.id });
+    }
+  }, [data, isLoading, user?.id]);
   const { convert } = useCurrencyConversion();
   const personalizationKeywords = useMemo(() => profileKeywords(user), [user]);
   const signals = useMemo<BriefSignal[]>(() => {
