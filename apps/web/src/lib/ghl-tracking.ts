@@ -1,6 +1,7 @@
 import { apiClient } from './api-client';
 
 export type GhlTrackingEvent =
+  | { event: 'market_brief_viewed'; viewerId: string }
   | { event: 'health_started' }
   | { event: 'health_completed'; scoreBand: 'Strong' | 'Developing' | 'Opportunity'; identifiedArea: string }
   | { event: 'calculator_used'; email?: string; calculator: string }
@@ -12,7 +13,7 @@ const SENT_EVENTS_KEY = 'procurechain-ghl-events';
 export function trackGhlEvent(event: GhlTrackingEvent): void {
   if (typeof window === 'undefined') return;
 
-  const key = `${event.event}:${event.event === 'calculator_used' ? event.calculator : ''}`;
+  const key = event.event === 'market_brief_viewed' ? `brief:${event.viewerId}:${new Date().toISOString().slice(0, 10)}` : `${event.event}:${event.event === 'calculator_used' ? event.calculator : ''}`;
   try {
     const sent = JSON.parse(window.sessionStorage.getItem(SENT_EVENTS_KEY) || '[]') as string[];
     if (sent.includes(key)) return;
@@ -37,7 +38,7 @@ export function trackGhlEvent(event: GhlTrackingEvent): void {
     }
   } catch { attribution = { landingPage: window.location.pathname }; }
 
-  void apiClient.post<{ ok: boolean }>('/ghl-track', { ...event, ...attribution, utm: attribution })
+  void apiClient.post<{ ok: boolean }>('/ghl-track', { ...(event.event === 'market_brief_viewed' ? { event: event.event } : event), ...attribution, utm: attribution })
     .catch((error) => console.error('GHL tracking request failed:', error));
 }
 
