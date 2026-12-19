@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import { ArrowRight, Building2, CirclePlay, Store } from 'lucide-react';
-import { buyerSignup, guidedDemo, interactiveDemo, portalLogin, supplierSignup } from '@/lib/portal-links';
+import { buyerSignup, interactiveDemo, portalLogin, supplierSignup } from '@/lib/portal-links';
 
 const paths = [
   { ...buyerSignup, icon: Building2 },
@@ -35,14 +34,9 @@ export function PortalActions() {
 export function DemoActions() {
   return (
     <div className="mt-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <a href={interactiveDemo.href} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
-          <CirclePlay size={18} aria-hidden="true" />{interactiveDemo.label}
-        </a>
-        <Link href={guidedDemo.href} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
-          {guidedDemo.label}
-        </Link>
-      </div>
+      <a href={interactiveDemo.href} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto">
+        <CirclePlay size={18} aria-hidden="true" className="shrink-0" />{interactiveDemo.label}
+      </a>
       <p className="mt-2 text-xs leading-5 text-slate-300">{interactiveDemo.description}</p>
     </div>
   );

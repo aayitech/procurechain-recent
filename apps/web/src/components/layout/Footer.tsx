@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { portalLinks } from '@/lib/portal-links';
+import { demoLogin, portalLinks } from '@/lib/portal-links';
 import { Facebook, Linkedin, Twitter } from 'lucide-react';
 
 const FOOTER_COLUMNS = [
@@ -42,6 +42,7 @@ const FOOTER_COLUMNS = [
       ...portalLinks,
       { label: 'Hub login', href: '/login' },
       { label: 'Create Hub account', href: '/register' },
+      demoLogin,
     ],
   },
 ];
@@ -55,7 +56,7 @@ const SOCIAL_LINKS = [
 export function Footer() {
   return (
     <footer className="border-t border-border-subtle bg-canvas-raised">
-      <div className="container-page grid grid-cols-2 gap-8 py-12 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="container-page grid grid-cols-2 gap-x-4 gap-y-8 py-12 [overflow-wrap:anywhere] sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-5">
         {FOOTER_COLUMNS.map((column) => (
           <div key={column.title}>
             <h3 className="mb-3 text-sm font-semibold text-ink">{column.title}</h3>

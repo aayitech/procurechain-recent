@@ -173,7 +173,7 @@ export function Header() {
 
       {/* Mobile / Tablet Menu */}
       {mobileNavOpen && (
-        <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border-subtle bg-[#FFFFFF] px-6 py-4 xl:hidden">
+        <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto [overflow-wrap:anywhere] border-t border-border-subtle bg-[#FFFFFF] px-6 py-4 xl:hidden">
           <ul className="flex flex-col gap-1">
 
             {MOBILE_LINKS.map((link) => (
@@ -189,7 +189,7 @@ export function Header() {
               </li>
             ))}
 
-            <li className="flex items-center gap-2 border-t border-border-subtle pt-3">
+            <li className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-3">
               <ThemeToggle />
               <CurrencySelector />
               <LanguageSelector />

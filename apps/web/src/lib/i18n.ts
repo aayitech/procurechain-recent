@@ -25,7 +25,6 @@ const PHRASES: Record<string, TranslatedPhrase> = {
   'Buyers & suppliers': { fr: 'Acheteurs et fournisseurs', pt: 'Compradores e fornecedores', ar: 'المشترون والمورّدون', sw: 'Wanunuzi na wasambazaji' },
   'Explore a sample purchase without signing up.': { fr: 'Simulez un achat sans inscription.', pt: 'Simule uma compra sem criar conta.', ar: 'جرّب عملية شراء افتراضية دون تسجيل.', sw: 'Jaribu kufanya ununuzi wa mfano bila kujisajili.' },
   'Sign in as a buyer or supplier.': { fr: 'Connectez-vous comme acheteur ou fournisseur.', pt: 'Entre como comprador ou fornecedor.', ar: 'سجّل الدخول كمشترٍ أو مورّد.', sw: 'Ingia kama mnunuzi au msambazaji.' },
-  'Schedule a guided walkthrough.': { fr: 'Réservez une visite guidée.', pt: 'Agende uma demonstração guiada.', ar: 'احجز جولة تعريفية مع فريقنا.', sw: 'Panga muda wa kuonyeshwa jinsi mfumo unavyofanya kazi.' },
   'Demo login': { fr: 'Accéder à la démo', pt: 'Entrar na demo', ar: 'الدخول إلى النسخة التجريبية', sw: 'Ingia kwenye onyesho' },
   'For invited demo users.': { fr: 'Pour les personnes invitées à la démo.', pt: 'Para convidados da demonstração.', ar: 'للمدعوين إلى العرض التجريبي.', sw: 'Kwa walioalikwa kwenye onyesho.' },
   'Market Intelligence': { fr: 'Intelligence de marché', pt: 'Inteligência de mercado', ar: 'معلومات السوق', sw: 'Taarifa za soko' },

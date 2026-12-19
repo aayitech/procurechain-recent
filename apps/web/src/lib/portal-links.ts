@@ -24,16 +24,10 @@ export const interactiveDemo = {
   href: 'https://www.procurechain.co.za/products/source-iq/demo',
 };
 
-export const guidedDemo = {
-  label: 'Book a Demo',
-  description: 'Schedule a guided walkthrough.',
-  href: '/book-demo',
-};
-
 export const demoLogin = {
   label: 'Demo login',
   description: 'For invited demo users.',
   href: 'https://demo.procurechain.co.za/login',
 };
 
-export const portalLinks = [buyerSignup, supplierSignup, portalLogin, interactiveDemo, guidedDemo, demoLogin];
+export const portalLinks = [buyerSignup, supplierSignup, portalLogin, interactiveDemo];
