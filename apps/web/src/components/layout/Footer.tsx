@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { portalLinks } from '@/lib/portal-links';
 import { Facebook, Linkedin, Twitter } from 'lucide-react';
 
 const FOOTER_COLUMNS = [
@@ -38,9 +39,9 @@ const FOOTER_COLUMNS = [
   {
     title: 'Get Started',
     links: [
-      { label: 'Book a Demo', href: '/book-demo' },
-      { label: 'Log In', href: '/login' },
-      { label: 'Create Account', href: '/register' },
+      ...portalLinks,
+      { label: 'Hub login', href: '/login' },
+      { label: 'Create Hub account', href: '/register' },
     ],
   },
 ];

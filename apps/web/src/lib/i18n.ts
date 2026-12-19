@@ -13,6 +13,21 @@ export const SITE_LANGUAGES: Array<{ code: SiteLocale; label: string; name: stri
 type TranslatedPhrase = Record<Exclude<SiteLocale, 'en'>, string>;
 
 const PHRASES: Record<string, TranslatedPhrase> = {
+  'Try interactive demo': { fr: 'Essayer la démo interactive', pt: 'Testar a demo interativa', ar: 'جرّب العرض التفاعلي', sw: 'Jaribu onyesho shirikishi' },
+  'Register as a buyer': { fr: 'S’inscrire comme acheteur', pt: 'Registar-se como comprador', ar: 'سجّل كمشترٍ', sw: 'Jisajili kama mnunuzi' },
+  'Register as a supplier': { fr: 'S’inscrire comme fournisseur', pt: 'Registar-se como fornecedor', ar: 'سجّل كمورّد', sw: 'Jisajili kama msambazaji' },
+  'Request quotes and compare bids.': { fr: 'Demandez des devis et comparez les offres.', pt: 'Peça cotações e compare propostas.', ar: 'اطلب عروض أسعار وقارن بين العطاءات.', sw: 'Omba bei na ulinganishe zabuni.' },
+  'Find opportunities and submit bids.': { fr: 'Trouvez des marchés et déposez vos offres.', pt: 'Encontre oportunidades e apresente propostas.', ar: 'ابحث عن الفرص وقدّم عطاءاتك.', sw: 'Tafuta fursa na uwasilishe zabuni.' },
+  'Portal login': { fr: 'Accéder au portail', pt: 'Entrar no portal', ar: 'الدخول إلى البوابة', sw: 'Ingia kwenye tovuti' },
+  'ProcureChain portal': { fr: 'Portail ProcureChain', pt: 'Portal ProcureChain', ar: 'بوابة ProcureChain', sw: 'Tovuti ya ProcureChain' },
+  'Hub login': { fr: 'Accéder au Hub', pt: 'Entrar no Hub', ar: 'الدخول إلى Hub', sw: 'Ingia kwenye Hub' },
+  'Create Hub account': { fr: 'Créer un compte Hub', pt: 'Criar conta no Hub', ar: 'إنشاء حساب في Hub', sw: 'Fungua akaunti ya Hub' },
+  'Buyers & suppliers': { fr: 'Acheteurs et fournisseurs', pt: 'Compradores e fornecedores', ar: 'المشترون والمورّدون', sw: 'Wanunuzi na wasambazaji' },
+  'Explore a sample purchase without signing up.': { fr: 'Simulez un achat sans inscription.', pt: 'Simule uma compra sem criar conta.', ar: 'جرّب عملية شراء افتراضية دون تسجيل.', sw: 'Jaribu kufanya ununuzi wa mfano bila kujisajili.' },
+  'Sign in as a buyer or supplier.': { fr: 'Connectez-vous comme acheteur ou fournisseur.', pt: 'Entre como comprador ou fornecedor.', ar: 'سجّل الدخول كمشترٍ أو مورّد.', sw: 'Ingia kama mnunuzi au msambazaji.' },
+  'Schedule a guided walkthrough.': { fr: 'Réservez une visite guidée.', pt: 'Agende uma demonstração guiada.', ar: 'احجز جولة تعريفية مع فريقنا.', sw: 'Panga muda wa kuonyeshwa jinsi mfumo unavyofanya kazi.' },
+  'Demo login': { fr: 'Accéder à la démo', pt: 'Entrar na demo', ar: 'الدخول إلى النسخة التجريبية', sw: 'Ingia kwenye onyesho' },
+  'For invited demo users.': { fr: 'Pour les personnes invitées à la démo.', pt: 'Para convidados da demonstração.', ar: 'للمدعوين إلى العرض التجريبي.', sw: 'Kwa walioalikwa kwenye onyesho.' },
   'Market Intelligence': { fr: 'Intelligence de marché', pt: 'Inteligência de mercado', ar: 'معلومات السوق', sw: 'Taarifa za soko' },
   'Overview': { fr: 'Aperçu', pt: 'Visão geral', ar: 'نظرة عامة', sw: 'Muhtasari' },
   'Commodities': { fr: 'Matières premières', pt: 'Commodities', ar: 'السلع', sw: 'Bidhaa' },

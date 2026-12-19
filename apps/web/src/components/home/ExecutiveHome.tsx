@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { DemoActions, PortalActions } from './PortalActions';
 import { Activity, ArrowRight, BarChart3, Bot, Boxes, Building2, CheckCircle2, Droplets, Factory, Globe2, Leaf, MapPin, Newspaper, Package, TrendingDown, TrendingUp } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useMarketDashboard } from '@/hooks/useMarketDashboard';
@@ -57,13 +58,17 @@ export function ExecutiveHome() {
   }, []);
 
   return <main className="theme-aware-surface min-h-screen bg-slate-950 text-slate-100">
-    <section className="theme-dark-hero relative overflow-hidden border-b border-slate-800" style={heroImage ? { backgroundImage: `linear-gradient(90deg, rgba(2,6,23,.96), rgba(2,6,23,.75), rgba(2,6,23,.93)), url(${heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
-      <div className="container-page relative py-10 lg:py-14"><div className="max-w-3xl">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">ProcureChain Insight Hub</p>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{greeting}</h1>
-        <p className="mt-3 text-base text-slate-300 sm:text-lg">Smarter procurement starts with trusted market signals, current prices and useful context.</p><p className="mt-2 text-sm text-slate-400">{today}</p>
-      </div>
-      {(user?.country || user?.industry || user?.jobTitle) && <div className="mt-7 flex flex-wrap gap-2">{[user.country, user.industry, user.jobTitle].filter(Boolean).map((item) => <span key={item} className="rounded-lg border border-slate-700 bg-slate-900/75 px-3 py-2 text-xs text-slate-900 dark:text-slate-300">{item}</span>)}</div>}
+    <section className="theme-dark-hero relative overflow-hidden border-b border-slate-800 bg-[#071323]" style={heroImage ? { backgroundImage: `linear-gradient(90deg, rgba(2,6,23,.96), rgba(2,6,23,.75), rgba(2,6,23,.93)), url(${heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
+      <div className="container-page relative grid items-center gap-6 py-7 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-10 lg:py-10">
+        <div className="min-w-0">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">ProcureChain Insight Hub</p>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{greeting}</h1>
+          <p className="mt-3 text-base text-slate-300 sm:text-lg">Smarter procurement starts with trusted market signals, current prices and useful context.</p>
+          <p className="mt-2 text-sm text-slate-400">{today}</p>
+          {(user?.country || user?.industry || user?.jobTitle) && <div className="mt-3 flex flex-wrap gap-2">{[user.country, user.industry, user.jobTitle].filter(Boolean).map((item) => <span key={item} className="rounded-lg border border-slate-700 bg-white/10 px-3 py-1 text-xs text-white">{item}</span>)}</div>}
+          <DemoActions />
+        </div>
+        <PortalActions />
       </div>
     </section>
     <div id="dashboard" className="container-page space-y-8 py-8">

@@ -14,7 +14,7 @@ export function AuthMenu() {
   if (!user) {
     return (
       <Link href="/login" className="whitespace-nowrap px-2 text-xs text-ink-muted hover:text-ink 2xl:text-sm">
-        Log in
+        Hub login
       </Link>
     );
   }

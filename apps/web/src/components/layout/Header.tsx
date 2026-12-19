@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, Search, X } from 'lucide-react';
+import { portalLinks } from '@/lib/portal-links';
 import { useUiStore } from '@/store/ui-store';
 import { NavDropdown } from './NavDropdown';
 import { LanguageSelector } from './LanguageSelector';
@@ -62,10 +63,10 @@ const SIMPLE_LINKS = [
   { label: 'Calculators', href: '/calculators' },
   { label: 'Benchmarking', href: '/benchmarking', wideOnly: true },
   { label: 'Knowledge Centre', href: '/knowledge-centre', wideOnly: true },
-  { label: 'Book a Demo', href: '/book-demo' },
 ];
 
 const MOBILE_LINKS = [
+  ...portalLinks,
   { label: 'Buyer Resources', href: '/campaigns' },
   { label: 'Market Intelligence', href: '/market-intelligence' },
   { label: 'Market Brief', href: '/market-brief' },
@@ -74,7 +75,6 @@ const MOBILE_LINKS = [
   { label: 'Calculators', href: '/calculators' },
   { label: 'Benchmarking', href: '/benchmarking' },
   { label: 'Knowledge Centre', href: '/knowledge-centre' },
-  { label: 'Book a Demo', href: '/book-demo' },
 ];
 
 export function Header() {
@@ -90,7 +90,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-2 xl:flex 2xl:gap-3">
+        <nav className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-1 xl:flex">
           <NavDropdown
             label="Market Intelligence"
             href="/market-intelligence"
@@ -107,11 +107,12 @@ export function Header() {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? 'page' : undefined}
-              className={`${link.wideOnly ? 'hidden 2xl:inline-flex' : 'inline-flex'} items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors 2xl:text-sm ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
+              className={`${link.wideOnly ? 'hidden min-[1600px]:inline-flex' : 'inline-flex'} items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors 2xl:text-sm ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
             >
               {link.label}
             </Link>
           ))}
+          <NavDropdown label="Buyers & suppliers" items={portalLinks} />
         </nav>
 
         {/* Desktop Actions */}
@@ -153,6 +154,7 @@ export function Header() {
             type="button"
             className="flex h-9 w-9 items-center justify-center text-ink-muted hover:text-ink"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileNavOpen}
             onClick={() => setMobileNavOpen(!mobileNavOpen)}
           >
             {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
@@ -163,14 +165,14 @@ export function Header() {
       {/* Mobile / Tablet Menu */}
       {mobileNavOpen && (
         <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border-subtle bg-[#FFFFFF] px-6 py-4 xl:hidden">
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
 
             {MOBILE_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   aria-current={pathname === link.href ? 'page' : undefined}
-                  className={`block rounded-lg px-3 py-2 text-sm font-medium ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
+                  className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
                   onClick={() => setMobileNavOpen(false)}
                 >
                   {link.label}
