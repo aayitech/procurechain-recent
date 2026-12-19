@@ -83,6 +83,13 @@ export function Header() {
   const pathname = usePathname();
   const { locale } = useLanguage();
 
+  // These shortcuts also live under Categories. Keep space for long translations.
+  function shortcutWidth(link: (typeof SIMPLE_LINKS)[number]) {
+    if (link.wideOnly) return locale === 'en' ? 'hidden 2xl:inline-flex' : 'hidden';
+    if (link.href === '/market-brief' && locale !== 'en') return 'hidden min-[1400px]:inline-flex';
+    return 'inline-flex';
+  }
+
   return (
     <header className="site-header-light sticky top-0 z-50 border-b border-slate-200 bg-[#FFFFFF] shadow-[0_4px_20px_rgba(15,23,42,0.06)]">
       <div className="mx-auto flex h-16 w-full max-w-[1600px] min-w-0 items-center justify-between gap-2 overflow-visible px-4 sm:px-6">
@@ -104,12 +111,12 @@ export function Header() {
             items={CATEGORY_ITEMS}
           />
 
-          {SIMPLE_LINKS.filter((link) => !link.wideOnly || locale === 'en').map((link) => (
+          {SIMPLE_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? 'page' : undefined}
-              className={`${link.wideOnly ? 'hidden 2xl:inline-flex' : 'inline-flex'} items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors 2xl:text-sm ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
+              className={`${shortcutWidth(link)} items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors 2xl:text-sm ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
             >
               {link.label}
             </Link>
