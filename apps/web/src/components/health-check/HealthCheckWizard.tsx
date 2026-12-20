@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
 import { ChevronLeft } from 'lucide-react';
 import type { HealthCheckQuestion } from '@/types/health-check';
 
@@ -13,6 +14,7 @@ export function HealthCheckWizard({
   onComplete: (answers: Record<string, string>) => void;
   onFirstAnswer?: () => void;
 }) {
+  const { locale } = useLanguage();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
@@ -34,7 +36,7 @@ export function HealthCheckWizard({
     <div className="mx-auto max-w-2xl">
       <div className="mb-2 flex items-center justify-between text-xs text-ink-faint">
         <span>
-          Question {index + 1} of {questions.length}
+          Question {index + 1} {locale === 'fr' ? 'sur' : 'of'} {questions.length}
         </span>
         {index > 0 && (
           <button type="button" onClick={() => setIndex(index - 1)} className="flex items-center gap-1 text-ink-muted hover:text-ink">

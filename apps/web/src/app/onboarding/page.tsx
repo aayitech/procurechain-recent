@@ -1,6 +1,8 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { ApiError } from '@/lib/api-client';
+import { authReturnPath, isHealthCheck } from '@/lib/auth-return';
 import { useRouter } from 'next/navigation';
 import { useCompleteOnboarding } from '@/hooks/useAuth';
 import { INDUSTRY_OPTIONS } from '@/lib/industries';
@@ -17,7 +19,7 @@ export default function OnboardingPage() {
   const router = useRouter();
   const { hydrated, user } = useAuthStore();
   const completeOnboarding = useCompleteOnboarding();
-  const [returnTo, setReturnTo] = useState('/market-brief');
+  const [returnTo, setReturnTo] = useState<string | null>(null);
   const [form, setForm] = useState({
     firstName: '', lastName: '', company: '', jobTitle: '', phone: '', country: '', regionCity: '',
     preferredCurrency: 'USD', industry: '', procurementCategories: '', commodities: '', purchaseMix: '',
@@ -26,22 +28,18 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const requestedReturnTo = params.get('returnTo');
-    if (requestedReturnTo?.startsWith('/') && !requestedReturnTo.startsWith('//')) setReturnTo(requestedReturnTo);
+    setReturnTo(authReturnPath(params.get('returnTo')) || '/market-brief');
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || !returnTo) return;
     if (!user) {
-      const params = new URLSearchParams(window.location.search);
-      const requestedReturnTo = params.get('returnTo');
-      const loginUrl = requestedReturnTo?.startsWith('/') && !requestedReturnTo.startsWith('//')
-        ? `/register?returnTo=${encodeURIComponent(requestedReturnTo)}`
-        : '/register';
-      router.replace(loginUrl);
+      router.replace(isHealthCheck(returnTo) ? returnTo : `/register?returnTo=${encodeURIComponent(returnTo)}`);
+    } else if (user.onboardingCompletedAt !== null) {
+      // useCompleteOnboarding updates the store. Navigate only here, once.
+      router.replace(returnTo);
     }
-    else if (user.onboardingCompletedAt !== null) router.replace('/');
-  }, [hydrated, router, user]);
+  }, [hydrated, returnTo, router, user]);
 
   function update(key: keyof typeof form, value: string | boolean) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -57,10 +55,10 @@ export default function OnboardingPage() {
       purchaseMix: form.purchaseMix || undefined, sourcingCountries: splitList(form.sourcingCountries),
       tradeLanes: splitList(form.tradeLanes), procurementChallenges: splitList(form.procurementChallenges),
       newsletterOptIn: form.newsletterOptIn,
-    }, { onSuccess: () => router.replace(returnTo) });
+    });
   }
 
-  if (!hydrated || !user || user.onboardingCompletedAt !== null) {
+  if (!hydrated || !returnTo || !user || user.onboardingCompletedAt !== null) {
     return <div className="container-page py-20 text-center text-sm text-ink-muted">Loading your profile…</div>;
   }
 
@@ -113,8 +111,14 @@ export default function OnboardingPage() {
           <input type="checkbox" checked={form.newsletterOptIn} onChange={(e) => update('newsletterOptIn', e.target.checked)} className="mt-1" />
           <span>Send me the weekly ProcureChain Market Brief. I can unsubscribe at any time.</span>
         </label>
-        {completeOnboarding.error && <p className="mt-4 text-sm text-negative">{(completeOnboarding.error as Error).message || 'Unable to save your profile.'}</p>}
-        <button type="submit" disabled={completeOnboarding.isPending} className="mt-5 w-full rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">{completeOnboarding.isPending ? 'Saving your profile…' : 'Save profile and open Market Brief'}</button>
+        {completeOnboarding.error && (
+          <p role="alert" className="mt-4 text-sm text-negative">
+            {completeOnboarding.error instanceof ApiError && completeOnboarding.error.status === 400
+              ? 'Check your profile details and limit each list to 30 entries.'
+              : 'Unable to save your profile.'}
+          </p>
+        )}
+        <button type="submit" disabled={completeOnboarding.isPending} className="mt-5 w-full rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">{completeOnboarding.isPending ? 'Saving your profile…' : isHealthCheck(returnTo) ? 'Save profile and start Health Check' : 'Save profile and open Market Brief'}</button>
       </form>
     </div>
   );

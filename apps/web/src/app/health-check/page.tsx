@@ -45,8 +45,8 @@ export default function HealthCheckPage() {
     });
   }
 
-  if (!hydrated) return <div className="container-page py-20 text-center text-sm text-ink-muted">Checking your login…</div>;
-  if (!user) return <PasswordlessAuthForm mode="LOGIN" />;
+  if (!hydrated || user?.onboardingCompletedAt === null) return <div className="container-page py-20 text-center text-sm text-ink-muted">Checking your login…</div>;
+  if (!user) return <PasswordlessAuthForm mode="HEALTH_CHECK" />;
 
   return (
     <div className="container-page py-16">

@@ -1,10 +1,13 @@
 'use client';
 
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from 'recharts';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { translatePhrase } from '@/lib/i18n';
 import type { DimensionResult } from '@/types/health-check';
 
 export function DimensionRadarChart({ dimensions }: { dimensions: DimensionResult[] }) {
-  const data = dimensions.map((d) => ({ dimension: d.label, score: d.score }));
+  const { locale } = useLanguage();
+  const data = dimensions.map((d) => ({ dimension: translatePhrase(d.label, locale), score: d.score }));
 
   return (
     <div className="h-72 w-full">

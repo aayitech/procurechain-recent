@@ -19,7 +19,7 @@ export function OnboardingGuard() {
     if (ONBOARDING_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) return;
     if (pathname === '/health-check') {
       const returnTo = `${window.location.pathname}${window.location.search}`;
-      router.replace(`/onboarding?returnTo=${encodeURIComponent(returnTo)}`);
+      router.replace(`/onboarding?returnTo=${encodeURIComponent(returnTo)}&entryAsset=Health%20Check`);
     } else {
       router.replace('/onboarding');
     }

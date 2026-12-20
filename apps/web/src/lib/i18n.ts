@@ -1,3 +1,5 @@
+import { HEALTH_CHECK_FR } from './health-check-fr';
+
 export type SiteLocale = 'en' | 'fr' | 'pt' | 'ar' | 'sw';
 
 export const LANGUAGE_STORAGE_KEY = 'procurechain-language';
@@ -171,7 +173,7 @@ export function translatePhrase(value: string, locale: SiteLocale): string {
   const leading = value.match(/^\s*/)?.[0] ?? '';
   const trailing = value.match(/\s*$/)?.[0] ?? '';
   const text = value.trim();
-  const direct = PHRASES[text]?.[locale];
+  const direct = PHRASES[text]?.[locale] ?? (locale === 'fr' && Object.hasOwn(HEALTH_CHECK_FR, text) ? HEALTH_CHECK_FR[text] : undefined);
   if (direct) return `${leading}${direct}${trailing}`;
 
   const live = text.match(/^(\d+) live instruments?$/i);

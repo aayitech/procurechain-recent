@@ -30,7 +30,7 @@ export interface AuthResponse {
 
 export interface RequestLoginCodeInput {
   email: string;
-  mode: 'LOGIN' | 'SIGNUP';
+  mode: 'LOGIN' | 'SIGNUP' | 'HEALTH_CHECK';
 }
 
 export interface RequestLoginCodeResponse {
@@ -39,10 +39,8 @@ export interface RequestLoginCodeResponse {
   developmentCode?: string;
 }
 
-export interface VerifyLoginCodeInput {
-  email: string;
+export interface VerifyLoginCodeInput extends RequestLoginCodeInput {
   code: string;
-  mode: 'LOGIN' | 'SIGNUP';
   campaignEntryAsset?: 'Health Check';
 }
 

@@ -15,7 +15,7 @@ const originalAttributes = new WeakMap<Element, Map<string, string>>();
 const TRANSLATED_ATTRIBUTES = ['aria-label', 'placeholder', 'title'] as const;
 
 function shouldSkip(element: Element | null) {
-  return !element || Boolean(element.closest('script, style, code, pre, svg, canvas, [data-no-translate], [contenteditable="true"]'));
+  return !element || Boolean(element.closest('script, style, code, pre, svg, canvas, option:not([value]), [data-no-translate], [contenteditable="true"]'));
 }
 
 function translateTextNode(node: Text, locale: SiteLocale, languageSwitch: boolean) {
