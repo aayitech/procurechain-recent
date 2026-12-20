@@ -113,7 +113,7 @@ export class AuthService {
       throw new UnauthorizedException('The verification code is invalid or has expired');
     }
 
-    const user = await this.prisma.$transaction(async (transaction) => {
+    const { user, created } = await this.prisma.$transaction(async (transaction) => {
       const consumed = await transaction.passwordlessLoginCode.deleteMany({
         where: { id: record.id, codeHash: record.codeHash, consumedAt: null, expiresAt: { gt: now } },
       });
@@ -125,28 +125,32 @@ export class AuthService {
         where: { email: { equals: email, mode: 'insensitive' } },
       });
 
+      // Health Check accepts both first-time and returning Hub users. Resolve
+      // the account only after proving email ownership and consuming the code.
       if (existing) {
-        return transaction.user.update({
+        if (dto.mode === 'SIGNUP') throw new ConflictException('An account already exists for this email. Log in instead.');
+        const user = await transaction.user.update({
           where: { id: existing.id },
-          data: { emailVerifiedAt: now, ...(dto.mode === 'LOGIN' ? { lastLoginAt: now, loginCount: { increment: 1 } } : {}) },
+          data: { emailVerifiedAt: now, lastLoginAt: now, loginCount: { increment: 1 } },
           include: { marketProfile: true },
         });
+        return { user, created: false };
       }
 
-      return transaction.user.create({
+      if (dto.mode === 'LOGIN') throw new NotFoundException('No account exists for this email. Create an account first.');
+      const user = await transaction.user.create({
         data: { email, emailVerifiedAt: now, provider: 'EMAIL' },
         include: { marketProfile: true },
       });
+      return { user, created: true };
     });
 
-    if (dto.mode === 'LOGIN') {
+    if (!created) {
       await this.prisma.engagementEvent.create({ data: { sessionId: `login:${user.id}:${now.getTime()}`, userId: user.id, eventType: 'login', points: 0, metadata: { userId: user.id } } });
       if (user.loginCount === 1) void this.ghlTracking.send(this.toGhlProfile(user), [{ id: '1L3KnrPJ2V1Qf6OLkAFe', field_value: now.toISOString().slice(0, 10) }], ['platform_active']);
       else void this.ghlTracking.send(this.toGhlProfile(user), [{ id: '1L3KnrPJ2V1Qf6OLkAFe', field_value: now.toISOString().slice(0, 10) }], []);
-    }
-
-    if (dto.mode === 'SIGNUP') {
-      const signupFields = dto.campaignEntryAsset === 'Health Check'
+    } else {
+      const signupFields = dto.mode === 'HEALTH_CHECK' || dto.campaignEntryAsset === 'Health Check'
         ? [{ id: '8f3HADSHCUHyMHkrL9UY', field_value: 'Health Check' }]
         : [];
       void this.ghlTracking.send({ email: user.email }, signupFields, ['platform_registered']);
@@ -219,6 +223,7 @@ export class AuthService {
   }
 
   private async assertAccountMode(email: string, mode: AuthMode): Promise<void> {
+    if (mode === 'HEALTH_CHECK') return;
     const existing = await this.prisma.user.findFirst({
       where: { email: { equals: email, mode: 'insensitive' } },
       select: { id: true },
