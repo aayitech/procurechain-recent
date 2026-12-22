@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
-import { translatePhrase } from '@/lib/i18n';
+import { matchesFrenchLabel, searchText } from '@/lib/search-text';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle2, ExternalLink, MessageSquare, Search, Star, TrendingDown, TrendingUp } from 'lucide-react';
@@ -109,9 +109,12 @@ export function MarketTerminal() {
 
   const selected = instruments.find((item) => item.key === selectedKey) ?? instruments[0];
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return instruments.filter((item) => (category === 'All' || item.category === category) && (!needle || `${item.name} ${item.category} ${item.kind}`.toLowerCase().includes(needle)
-      || (locale === 'fr' && [item.name, item.category].some((label) => translatePhrase(label, locale).toLowerCase().includes(needle))))).sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : sort === 'movement' ? Math.abs(b.changeShort ?? -1) - Math.abs(a.changeShort ?? -1) : Number(isWatched(b.key)) - Number(isWatched(a.key)) || a.name.localeCompare(b.name));
+    const needle = searchText(query.trim(), locale);
+    return instruments.filter((item) => {
+      if (category !== 'All' && item.category !== category) return false;
+      if (!needle || searchText(`${item.name} ${item.category} ${item.kind}`, locale).includes(needle)) return true;
+      return locale === 'fr' && [item.name, item.category].some((label) => matchesFrenchLabel(label, needle));
+    }).sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : sort === 'movement' ? Math.abs(b.changeShort ?? -1) - Math.abs(a.changeShort ?? -1) : Number(isWatched(b.key)) - Number(isWatched(a.key)) || a.name.localeCompare(b.name));
   }, [category, instruments, isWatched, query, sort, locale]);
   const { data: commodityDetail } = useCommodityDetail(selected?.kind === 'commodity' ? selected.id : '');
   const { data: fxDetail } = useFxDetail(selected?.kind === 'fx' ? selected.id : '');

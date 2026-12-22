@@ -2,7 +2,7 @@
 
 import { useLanguage } from '@/components/i18n/LanguageProvider';
 import Link from 'next/link';
-import { demoHref, demoLogin, portalLinks } from '@/lib/portal-links';
+import { portalHref, demoLogin, portalLinks } from '@/lib/portal-links';
 import { Facebook, Linkedin, Twitter } from 'lucide-react';
 
 const FOOTER_COLUMNS = [
@@ -67,7 +67,7 @@ export function Footer() {
             <ul className="flex flex-col gap-2">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={demoHref(link.href, locale)} className="text-sm text-ink-muted hover:text-ink">
+                  <Link href={portalHref(link.href, locale)} className="text-sm text-ink-muted hover:text-ink">
                     {link.label}
                   </Link>
                 </li>

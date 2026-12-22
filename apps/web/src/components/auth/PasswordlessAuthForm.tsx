@@ -7,7 +7,8 @@ import { useRequestLoginCode, useVerifyLoginCode } from '@/hooks/useAuth';
 import type { RequestLoginCodeInput } from '@/types/auth';
 import { ApiError } from '@/lib/api-client';
 import { authReturnPath, isHealthCheck } from '@/lib/auth-return';
-import { portalLogin } from '@/lib/portal-links';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { portalHref, portalLogin } from '@/lib/portal-links';
 
 function codeError(error: unknown, verifying: boolean) {
   if (error instanceof ApiError) {
@@ -22,6 +23,7 @@ function codeError(error: unknown, verifying: boolean) {
 
 export function PasswordlessAuthForm({ mode }: { mode: RequestLoginCodeInput['mode'] }) {
   const router = useRouter();
+  const { locale } = useLanguage();
   const requestCode = useRequestLoginCode();
   const verifyCode = useVerifyLoginCode();
   const [email, setEmail] = useState('');
@@ -140,7 +142,7 @@ export function PasswordlessAuthForm({ mode }: { mode: RequestLoginCodeInput['mo
                 {isSignup ? 'Hub login' : 'Create Hub account'}
               </Link>
             )}
-            <a href={portalLogin.href} className="block text-ink-muted underline underline-offset-4">Go to the buyer and supplier portal</a>
+            <a href={portalHref(portalLogin.href, locale)} className="block text-ink-muted underline underline-offset-4">Go to the buyer and supplier portal</a>
           </div>
         )}
       </div>

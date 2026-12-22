@@ -76,20 +76,29 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    const url = new URL(window.location.href);
-    if (url.searchParams.get('lang') === 'fr') {
-      setLocaleState('fr');
-      // Consume the cross-site preference just once, so a later switch to English survives reload.
-      url.searchParams.delete('lang');
-      window.history.replaceState(window.history.state, '', url);
-    } else if (isSiteLocale(stored)) setLocaleState(stored);
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    if (requested === 'fr' || requested === 'en') {
+      setLocaleState(requested);
+    } else {
+      try {
+        const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        if (isSiteLocale(stored)) setLocaleState(stored);
+      } catch { /* Storage is optional for this visit. */ }
+    }
     setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, locale);
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, locale);
+    } catch { /* The selector still works when storage is blocked. */ }
+    // Only consume a language request after applying it, including on repeated mounts.
+    const url = new URL(window.location.href);
+    if ((locale === 'en' || locale === 'fr') && url.searchParams.get('lang') === locale) {
+      url.searchParams.delete('lang');
+      window.history.replaceState(window.history.state, '', url);
+    }
     // Use the site's French copy without the browser translating it a second time.
     const guard = document.getElementById('pc-french-copy');
     if (locale === 'fr') {

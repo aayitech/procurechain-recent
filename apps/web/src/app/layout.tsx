@@ -56,8 +56,11 @@ const THEME_INIT_SCRIPT = `
 const LANGUAGE_INIT_SCRIPT = `
 (function() {
   try {
-    var language = localStorage.getItem('procurechain-language') || 'en';
-    if (new URLSearchParams(window.location.search).get('lang') === 'fr') language = 'fr';
+    var language = new URLSearchParams(window.location.search).get('lang');
+    if (language !== 'fr' && language !== 'en') {
+      try { language = localStorage.getItem('procurechain-language') || 'en'; }
+      catch (e) { language = 'en'; }
+    }
     // Browser translation can replace the French text nodes before hydration.
     if (language === 'fr') {
       document.documentElement.setAttribute('translate', 'no');

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, Search, X } from 'lucide-react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
-import { demoHref, portalLinks } from '@/lib/portal-links';
+import { portalHref, portalLinks } from '@/lib/portal-links';
 import { useUiStore } from '@/store/ui-store';
 import { NavDropdown } from './NavDropdown';
 import { LanguageSelector } from './LanguageSelector';
@@ -114,14 +114,14 @@ export function Header() {
           {SIMPLE_LINKS.map((link) => (
             <Link
               key={link.href}
-              href={demoHref(link.href, locale)}
+              href={portalHref(link.href, locale)}
               aria-current={pathname === link.href ? 'page' : undefined}
               className={`${shortcutWidth(link)} items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors 2xl:text-sm ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
             >
               {link.label}
             </Link>
           ))}
-          <NavDropdown label="Buyers & suppliers" items={portalLinks.map(link => ({ ...link, href: demoHref(link.href, locale) }))} />
+          <NavDropdown label="Buyers & suppliers" items={portalLinks.map(link => ({ ...link, href: portalHref(link.href, locale) }))} />
         </nav>
 
         {/* Desktop Actions */}
@@ -179,7 +179,7 @@ export function Header() {
             {MOBILE_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
-                  href={demoHref(link.href, locale)}
+                  href={portalHref(link.href, locale)}
                   aria-current={pathname === link.href ? 'page' : undefined}
                   className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium ${pathname === link.href ? 'bg-accent/10 text-accent' : 'text-ink-muted hover:bg-slate-100 hover:text-ink'}`}
                   onClick={() => setMobileNavOpen(false)}

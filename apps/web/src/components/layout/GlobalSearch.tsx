@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Search, X } from 'lucide-react';
 import { useUiStore } from '@/store/ui-store';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
-import { translatePhrase } from '@/lib/i18n';
+import { matchesFrenchLabel, searchText } from '@/lib/search-text';
 import { SEARCH_INDEX } from '@/lib/search-index';
 
 export function GlobalSearch() {
@@ -34,15 +34,11 @@ export function GlobalSearch() {
   }, [searchOpen]);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = searchText(query.trim(), locale);
     if (!q) return SEARCH_INDEX.slice(0, 8);
-    return SEARCH_INDEX.filter(
-      (entry) =>
-        entry.label.toLowerCase().includes(q) ||
-        entry.description.toLowerCase().includes(q) ||
-        entry.group.toLowerCase().includes(q) ||
-        (locale === 'fr' && [entry.label, entry.description, entry.group].some((field) =>
-          translatePhrase(field, locale).toLowerCase().includes(q))),
+    return SEARCH_INDEX.filter((entry) =>
+      [entry.label, entry.description, entry.group].some((field) =>
+        searchText(field, locale).includes(q) || (locale === 'fr' && matchesFrenchLabel(field, q))),
     ).slice(0, 20);
   }, [query, locale]);
 
