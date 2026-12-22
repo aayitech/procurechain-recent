@@ -90,6 +90,21 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     localStorage.setItem(LANGUAGE_STORAGE_KEY, locale);
+    // Use the site's French copy without the browser translating it a second time.
+    const guard = document.getElementById('pc-french-copy');
+    if (locale === 'fr') {
+      document.documentElement.setAttribute('translate', 'no');
+      if (!guard) {
+        const meta = document.createElement('meta');
+        meta.id = 'pc-french-copy';
+        meta.name = 'google';
+        meta.content = 'notranslate';
+        document.head.appendChild(meta);
+      }
+    } else if (guard) {
+      guard.remove();
+      document.documentElement.removeAttribute('translate');
+    }
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
     translateTree(document.body, locale, true);

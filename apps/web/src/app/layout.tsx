@@ -57,6 +57,16 @@ const LANGUAGE_INIT_SCRIPT = `
 (function() {
   try {
     var language = localStorage.getItem('procurechain-language') || 'en';
+    if (new URLSearchParams(window.location.search).get('lang') === 'fr') language = 'fr';
+    // Browser translation can replace the French text nodes before hydration.
+    if (language === 'fr') {
+      document.documentElement.setAttribute('translate', 'no');
+      var guard = document.createElement('meta');
+      guard.name = 'google';
+      guard.content = 'notranslate';
+      guard.id = 'pc-french-copy';
+      document.head.appendChild(guard);
+    }
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   } catch (e) {}
