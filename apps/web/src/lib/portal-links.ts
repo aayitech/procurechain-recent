@@ -31,3 +31,8 @@ export const demoLogin = {
 };
 
 export const portalLinks = [buyerSignup, supplierSignup, portalLogin, interactiveDemo];
+
+// The public site has its own language preference. Pass French only to the walkthrough.
+export function demoHref(href: string, locale: string) {
+  return locale === 'fr' && href === interactiveDemo.href ? href + '?lang=fr' : href;
+}

@@ -5,21 +5,22 @@ import { isSiteLocale, LANGUAGE_STORAGE_KEY, languageName, SiteLocale, translate
 
 interface LanguageContextValue {
   locale: SiteLocale;
+  ready: boolean;
   languageName: string;
   setLocale: (locale: SiteLocale) => void;
 }
 
-const LanguageContext = createContext<LanguageContextValue>({ locale: 'en', languageName: 'English', setLocale: () => undefined });
+const LanguageContext = createContext<LanguageContextValue>({ locale: 'en', ready: false, languageName: 'English', setLocale: () => undefined });
 const originalText = new WeakMap<Text, string>();
 const originalAttributes = new WeakMap<Element, Map<string, string>>();
-const TRANSLATED_ATTRIBUTES = ['aria-label', 'placeholder', 'title'] as const;
+const TRANSLATED_ATTRIBUTES = ['aria-label', 'placeholder', 'title', 'alt'] as const;
 
 function shouldSkip(element: Element | null) {
-  return !element || Boolean(element.closest('script, style, code, pre, svg, canvas, option:not([value]), [data-no-translate], [contenteditable="true"]'));
+  return !element || (Boolean(element.closest('svg')) && !element.closest('svg text')) || Boolean(element.closest('script, style, code, pre, canvas, option:not([value]), [data-no-translate], [contenteditable="true"]'));
 }
 
 function translateTextNode(node: Text, locale: SiteLocale, languageSwitch: boolean) {
-  if (shouldSkip(node.parentElement) || !node.nodeValue?.trim()) return;
+  if (node.parentElement?.tagName === 'TEXTAREA' || shouldSkip(node.parentElement) || !node.nodeValue?.trim()) return;
   let source = originalText.get(node);
   if (source === undefined) {
     source = node.nodeValue;
@@ -76,7 +77,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (isSiteLocale(stored)) setLocaleState(stored);
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('lang') === 'fr') {
+      setLocaleState('fr');
+      // Consume the cross-site preference just once, so a later switch to English survives reload.
+      url.searchParams.delete('lang');
+      window.history.replaceState(window.history.state, '', url);
+    } else if (isSiteLocale(stored)) setLocaleState(stored);
     setReady(true);
   }, []);
 
@@ -86,6 +93,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
     translateTree(document.body, locale, true);
+    const title = document.head.querySelector('title');
+    if (title) translateTree(title, locale, true);
 
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
@@ -95,10 +104,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       });
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...TRANSLATED_ATTRIBUTES] });
+    observer.observe(document.head, { subtree: true, childList: true, characterData: true });
     return () => observer.disconnect();
   }, [locale, ready]);
 
-  const value = useMemo(() => ({ locale, languageName: languageName(locale), setLocale: setLocaleState }), [locale]);
+  const value = useMemo(() => ({ locale, ready, languageName: languageName(locale), setLocale: setLocaleState }), [locale, ready]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 

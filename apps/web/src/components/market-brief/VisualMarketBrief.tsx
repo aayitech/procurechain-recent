@@ -40,7 +40,7 @@ export function VisualMarketBrief() {
 
   return <main className="theme-aware-surface min-h-screen bg-slate-950 text-slate-100">
     <section className="theme-dark-hero border-b border-slate-800 bg-slate-900/60" style={heroImage ? { backgroundImage: `linear-gradient(90deg, rgba(2,6,23,.98), rgba(2,6,23,.74)), url(${heroImage})`, backgroundPosition: 'center', backgroundSize: 'cover' } : undefined}>
-      <div className="container-page py-9"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Market Brief</p><h1 className="mt-2 text-3xl font-bold sm:text-4xl">{greeting}</h1><p className="mt-2 text-sm text-slate-300">Your Procurement Market Brief</p><p className="mt-3 text-xs text-slate-400">{[user?.country, user?.industry, date].filter(Boolean).join(' · ')}</p></div>
+      <div className="container-page py-9"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Market Brief</p><h1 className="mt-2 text-3xl font-bold sm:text-4xl">{greeting}</h1><p className="mt-2 text-sm text-slate-300">Your Procurement Market Brief</p><p className="mt-3 text-xs text-slate-400">{[user?.country, user?.industry, date].filter(Boolean).map((part, index) => <span key={index}>{index > 0 && ' · '}{part}</span>)}</p></div>
     </section>
     <div className="container-page space-y-6 py-7">
       {isLoading && <div className="h-36 animate-pulse rounded-2xl bg-slate-900" />}

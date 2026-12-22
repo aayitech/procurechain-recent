@@ -1,5 +1,8 @@
+'use client';
+
+import { useLanguage } from '@/components/i18n/LanguageProvider';
 import Link from 'next/link';
-import { demoLogin, portalLinks } from '@/lib/portal-links';
+import { demoHref, demoLogin, portalLinks } from '@/lib/portal-links';
 import { Facebook, Linkedin, Twitter } from 'lucide-react';
 
 const FOOTER_COLUMNS = [
@@ -54,6 +57,7 @@ const SOCIAL_LINKS = [
 ];
 
 export function Footer() {
+  const { locale } = useLanguage();
   return (
     <footer className="border-t border-border-subtle bg-canvas-raised">
       <div className="container-page grid grid-cols-2 gap-x-4 gap-y-8 py-12 [overflow-wrap:anywhere] sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-5">
@@ -63,7 +67,7 @@ export function Footer() {
             <ul className="flex flex-col gap-2">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-ink-muted hover:text-ink">
+                  <Link href={demoHref(link.href, locale)} className="text-sm text-ink-muted hover:text-ink">
                     {link.label}
                   </Link>
                 </li>

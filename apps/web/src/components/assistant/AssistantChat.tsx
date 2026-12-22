@@ -7,6 +7,7 @@ import { useTrackEngagement } from '@/hooks/useEngagement';
 import { useAuthStore } from '@/store/auth-store';
 import { GhlDemoDialog } from '@/components/leads/GhlDemoDialog';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { translatePhrase } from '@/lib/i18n';
 import { getCampaignAttribution, leadAttributionFields } from '@/lib/campaign-attribution';
 import { getEmailFromUrl, trackGhlEvent } from '@/lib/ghl-tracking';
 
@@ -43,7 +44,7 @@ export function AssistantChat({ initialQuestion, currentContext = {} }: { initia
   const user = useAuthStore((state) => state.user);
   const [conversationId, setConversationId] = useState<string>();
   const [demoOpen, setDemoOpen] = useState(false);
-  const { locale, languageName } = useLanguage();
+  const { locale, languageName, ready } = useLanguage();
 
   function send(question: string) {
     const trimmed = question.trim();
@@ -88,12 +89,12 @@ export function AssistantChat({ initialQuestion, currentContext = {} }: { initia
   }
 
   useEffect(() => {
-    if (initialQuestion && !askedInitial.current) {
+    if (ready && initialQuestion && !askedInitial.current) {
       askedInitial.current = true;
       send(initialQuestion);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialQuestion]);
+  }, [initialQuestion, ready]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -109,7 +110,7 @@ export function AssistantChat({ initialQuestion, currentContext = {} }: { initia
       <aside className="hidden border-r border-slate-800 bg-slate-950/90 p-3 lg:flex lg:flex-col">
         <button type="button" onClick={() => { setMessages([]); setConversationId(undefined); startedConversation.current = false; }} className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold hover:bg-blue-500"><Plus className="h-4 w-4" /> New conversation</button>
         <p className="mb-2 mt-6 px-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Explore topics</p>
-        <nav className="space-y-1">{TOPICS.map((topic) => <button key={topic} type="button" onClick={() => send(`What should a procurement team know about ${topic.toLowerCase()}?`)} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-slate-400 hover:bg-slate-900 hover:text-slate-100"><MessageSquare className="h-3.5 w-3.5" />{topic}</button>)}</nav>
+        <nav className="space-y-1">{TOPICS.map((topic) => <button key={topic} type="button" onClick={() => send(locale === 'fr' ? `Que doit savoir une équipe d’achats sur ce sujet ? ${translatePhrase(topic, locale)}` : `What should a procurement team know about ${topic.toLowerCase()}?`)} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-slate-400 hover:bg-slate-900 hover:text-slate-100"><MessageSquare className="h-3.5 w-3.5" />{topic}</button>)}</nav>
         <div className="mt-auto space-y-3"><button type="button" onClick={() => setDemoOpen(true)} className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white hover:bg-blue-500"><CalendarDays className="h-4 w-4" /> Book a demo</button><div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3"><p className="text-xs font-semibold">Grounded responses</p><p className="mt-1 text-[11px] leading-5 text-slate-500">Answers use the market information available to ProcureChain and include the data timestamp when returned.</p></div></div>
       </aside>
       <section className="flex min-h-0 flex-col">
@@ -124,7 +125,7 @@ export function AssistantChat({ initialQuestion, currentContext = {} }: { initia
                 <button
                   key={prompt}
                   type="button"
-                  onClick={() => send(prompt)}
+                  onClick={() => send(locale === 'fr' ? translatePhrase(prompt, locale) : prompt)}
                   className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-left text-xs leading-5 text-slate-300 transition-colors hover:border-blue-500 hover:text-white"
                 >
                   {prompt}
@@ -153,7 +154,7 @@ export function AssistantChat({ initialQuestion, currentContext = {} }: { initia
                       : 'border border-slate-800 bg-slate-900 text-slate-200'
                 }`}
               >
-                {message.role === 'assistant' && !message.isError ? <StructuredAnswer content={message.content} /> : message.content}
+                {message.role === 'assistant' && !message.isError ? <StructuredAnswer content={message.content} /> : message.role === 'user' ? <span data-no-translate>{message.content}</span> : message.content}
                 {message.dataAsOf && (
                   <p className="mt-2 text-[10px] text-slate-500">Grounded in data as of {formatTime(message.dataAsOf)}</p>
                 )}

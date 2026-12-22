@@ -27,7 +27,7 @@ export function AuthMenu() {
         className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-xs text-ink-muted transition-colors hover:bg-canvas-overlay hover:text-ink 2xl:text-sm"
       >
         <User size={15} />
-        <span className="max-w-24 truncate">{user.firstName ?? user.email}</span>
+        <span data-no-translate className="max-w-24 truncate">{user.firstName ?? user.email}</span>
       </button>
       {open && (
         <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-lg border border-border bg-canvas-raised p-2 shadow-card">

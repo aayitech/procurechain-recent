@@ -1,3 +1,7 @@
+import { translateMarketFr } from './markets-fr';
+import { CALCULATORS_FR, translateCalculatorFr } from './calculators-fr';
+import { RESOURCES_FR, translateResourceFr } from './resources-fr';
+import { translateHubFr } from './hub-fr';
 import { HEALTH_CHECK_FR } from './health-check-fr';
 
 export type SiteLocale = 'en' | 'fr' | 'pt' | 'ar' | 'sw';
@@ -173,7 +177,19 @@ export function translatePhrase(value: string, locale: SiteLocale): string {
   const leading = value.match(/^\s*/)?.[0] ?? '';
   const trailing = value.match(/\s*$/)?.[0] ?? '';
   const text = value.trim();
-  const direct = PHRASES[text]?.[locale] ?? (locale === 'fr' && Object.hasOwn(HEALTH_CHECK_FR, text) ? HEALTH_CHECK_FR[text] : undefined);
+  if (locale === 'fr') {
+    const suffix = ' | ProcureChain Intelligence Hub';
+    if (text.endsWith(suffix)) return leading + translatePhrase(text.slice(0, -suffix.length), locale) + ' | Centre d’information ProcureChain' + trailing;
+    const french = translateHubFr(text)
+      ?? (Object.hasOwn(RESOURCES_FR, text) ? RESOURCES_FR[text] : undefined)
+      ?? (Object.hasOwn(CALCULATORS_FR, text) ? CALCULATORS_FR[text] : undefined)
+      ?? translateMarketFr(text)
+      ?? (Object.hasOwn(HEALTH_CHECK_FR, text) ? HEALTH_CHECK_FR[text] : undefined)
+      ?? translateCalculatorFr(text)
+      ?? translateResourceFr(text);
+    if (french) return leading + french + trailing;
+  }
+  const direct = PHRASES[text]?.[locale];
   if (direct) return `${leading}${direct}${trailing}`;
 
   const live = text.match(/^(\d+) live instruments?$/i);

@@ -17,7 +17,7 @@ export function LanguageSelector() {
         className="max-w-28 appearance-none truncate rounded-md bg-transparent py-1.5 pl-7 pr-2 text-xs text-ink-muted hover:text-ink focus:outline-none 2xl:max-w-36 2xl:text-sm"
       >
         {SITE_LANGUAGES.map((lang) => (
-          <option key={lang.code} value={lang.code} className="bg-canvas-raised text-ink">
+          <option data-no-translate key={lang.code} value={lang.code} className="bg-canvas-raised text-ink">
             {lang.label}
           </option>
         ))}

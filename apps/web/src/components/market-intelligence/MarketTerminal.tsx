@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { translatePhrase } from '@/lib/i18n';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle2, ExternalLink, MessageSquare, Search, Star, TrendingDown, TrendingUp } from 'lucide-react';
@@ -54,6 +56,7 @@ function movementImpact(item: TerminalInstrument) {
 
 export function MarketTerminal() {
   const searchParams = useSearchParams();
+  const { locale } = useLanguage();
   const track = useTrackEngagement();
   const { data: commodities = [], isLoading: commoditiesLoading } = useCommodityList();
   const { data: fx = [], isLoading: fxLoading } = useFxList();
@@ -107,8 +110,9 @@ export function MarketTerminal() {
   const selected = instruments.find((item) => item.key === selectedKey) ?? instruments[0];
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return instruments.filter((item) => (category === 'All' || item.category === category) && (!needle || `${item.name} ${item.category} ${item.kind}`.toLowerCase().includes(needle))).sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : sort === 'movement' ? Math.abs(b.changeShort ?? -1) - Math.abs(a.changeShort ?? -1) : Number(isWatched(b.key)) - Number(isWatched(a.key)) || a.name.localeCompare(b.name));
-  }, [category, instruments, isWatched, query, sort]);
+    return instruments.filter((item) => (category === 'All' || item.category === category) && (!needle || `${item.name} ${item.category} ${item.kind}`.toLowerCase().includes(needle)
+      || (locale === 'fr' && [item.name, item.category].some((label) => translatePhrase(label, locale).toLowerCase().includes(needle))))).sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : sort === 'movement' ? Math.abs(b.changeShort ?? -1) - Math.abs(a.changeShort ?? -1) : Number(isWatched(b.key)) - Number(isWatched(a.key)) || a.name.localeCompare(b.name));
+  }, [category, instruments, isWatched, query, sort, locale]);
   const { data: commodityDetail } = useCommodityDetail(selected?.kind === 'commodity' ? selected.id : '');
   const { data: fxDetail } = useFxDetail(selected?.kind === 'fx' ? selected.id : '');
   const history = selected?.kind === 'commodity' ? commodityDetail?.history : selected?.kind === 'fx' ? fxDetail?.history : undefined;

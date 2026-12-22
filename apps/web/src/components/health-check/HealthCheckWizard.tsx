@@ -35,7 +35,7 @@ export function HealthCheckWizard({
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-2 flex items-center justify-between text-xs text-ink-faint">
-        <span>
+        <span data-no-translate>
           Question {index + 1} {locale === 'fr' ? 'sur' : 'of'} {questions.length}
         </span>
         {index > 0 && (

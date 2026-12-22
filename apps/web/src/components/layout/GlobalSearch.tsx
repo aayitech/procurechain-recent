@@ -4,12 +4,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, X } from 'lucide-react';
 import { useUiStore } from '@/store/ui-store';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { translatePhrase } from '@/lib/i18n';
 import { SEARCH_INDEX } from '@/lib/search-index';
 
 export function GlobalSearch() {
   const { searchOpen, setSearchOpen } = useUiStore();
   const [query, setQuery] = useState('');
   const router = useRouter();
+  const { locale } = useLanguage();
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -37,9 +40,11 @@ export function GlobalSearch() {
       (entry) =>
         entry.label.toLowerCase().includes(q) ||
         entry.description.toLowerCase().includes(q) ||
-        entry.group.toLowerCase().includes(q),
+        entry.group.toLowerCase().includes(q) ||
+        (locale === 'fr' && [entry.label, entry.description, entry.group].some((field) =>
+          translatePhrase(field, locale).toLowerCase().includes(q))),
     ).slice(0, 20);
-  }, [query]);
+  }, [query, locale]);
 
   const grouped = useMemo(() => {
     const map = new Map<string, typeof results>();
@@ -88,7 +93,7 @@ export function GlobalSearch() {
 
         <div className="max-h-96 overflow-y-auto p-2">
           {grouped.length === 0 && (
-            <p className="px-3 py-6 text-center text-sm text-ink-faint">No results for &ldquo;{query}&rdquo;</p>
+            <p className="px-3 py-6 text-center text-sm text-ink-faint">No results for &ldquo;<span data-no-translate>{query}</span>&rdquo;</p>
           )}
           {grouped.map(([group, entries]) => (
             <div key={group} className="mb-2">
